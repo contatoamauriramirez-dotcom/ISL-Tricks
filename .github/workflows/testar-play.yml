@@ -19,19 +19,20 @@ jobs:
           [ -n "$KP" ] || { echo "FALTA UPLOAD_KEYSTORE_PASSWORD"; exit 1; }
           C=$(echo "$KS" | tr -cd 'A-Za-z0-9+/='); echo "tamanho bruto ${#KS} | limpo ${#C} (esperado 2956) | começa com ${C:0:4} (esperado /u3+) | senha ${#KP} caracteres (esperado 24)"
           echo "$C" | base64 -d > k.jks; ls -l k.jks
-          keytool -list -keystore k.jks -storepass:env KP -alias isl-upload | grep -i fingerprint && echo "CHAVE OK"
+          if keytool -list -keystore k.jks -storepass:env KP -alias isl-upload >/dev/null 2>&1; then echo "CHAVE OK"; else echo "SENHA DA CHAVE ERRADA"; fi
           rm -f k.jks
       - name: Conferir acesso à Play Console (abre e descarta uma edição)
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
           [ -n "$SA" ] || { echo "FALTA PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          python3 -c "import os,json;s=os.environ['SA'];print('JSON tamanho',len(s),'| começa com',repr(s.lstrip()[:15]) if not s.lstrip().startswith('{') else repr(s.lstrip()[:12]));d=json.loads(s.lstrip('\ufeff'));print('JSON OK, conta:',d.get('client_email'))" || true
           pip install -q google-auth requests
           python3 - <<'PY'
           import json, os, requests
           from google.oauth2 import service_account
           import google.auth.transport.requests as tr
-          c = service_account.Credentials.from_service_account_info(json.loads(os.environ["SA"]), scopes=["https://www.googleapis.com/auth/androidpublisher"])
+          c = service_account.Credentials.from_service_account_info(json.loads(os.environ["SA"].lstrip("\ufeff")), scopes=["https://www.googleapis.com/auth/androidpublisher"])
           c.refresh(tr.Request())
           h = {"Authorization": "Bearer " + c.token}
           base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.itu.isl/edits"
