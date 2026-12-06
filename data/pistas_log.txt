@@ -1,2 +1,9 @@
-elementos: 1644
-pistas: 1624 sem nome: 1177 commons: 0 mapillary: 0
+falhou https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+falhou https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+falhou https://overpass.private.coffee/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+falhou https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+falhou https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+falhou https://overpass.private.coffee/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+falhou https://overpass-api.de/api/interpreter URLError(OSError(101, 'Network is unreachable'))
+falhou https://overpass.kumi.systems/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+falhou https://overpass.private.coffee/api/interpreter JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
