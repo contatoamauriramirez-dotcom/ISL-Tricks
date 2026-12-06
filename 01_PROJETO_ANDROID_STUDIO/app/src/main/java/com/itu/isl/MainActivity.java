@@ -183,12 +183,44 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void checkOut(){FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null)return;
       FirebaseFirestore.getInstance().collection("checkins").document(u.getUid()).delete().addOnSuccessListener(x->sendJs("isl-community-ok","{\"action\":\"checkout\"}"));}
   }
+
+  // ===== Pistas: apelidos sugeridos pela galera (só aparecem depois de aprovados pelo admin) =====
+  public class ParksBridge{
+    @JavascriptInterface public void loadNicks(){FirebaseFirestore.getInstance().collection("parkNicks").get().addOnSuccessListener(snap->{
+        org.json.JSONArray arr=new org.json.JSONArray();
+        for(DocumentSnapshot d:snap.getDocuments()){try{org.json.JSONObject o=new org.json.JSONObject();o.put("parkKey",d.getString("parkKey")==null?"":d.getString("parkKey"));
+          Object n=d.get("nicks");org.json.JSONArray a=new org.json.JSONArray();if(n instanceof java.util.List)for(Object x:(java.util.List)n)a.put(String.valueOf(x));o.put("nicks",a);arr.put(o);}catch(Exception e){}}
+        sendJs("isl-park-nicks",arr.toString());}).addOnFailureListener(e->sendJs("isl-park-nicks","[]"));}
+    @JavascriptInterface public void suggestNick(String json){FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null)return;
+      try{org.json.JSONObject o=new org.json.JSONObject(json);String nick=o.optString("nick","").replaceAll("\\s+"," ").trim();if(nick.length()<2)return;if(nick.length()>40)nick=nick.substring(0,40);
+        java.util.Map<String,Object> m=new java.util.HashMap<>();m.put("uid",u.getUid());m.put("name",u.getDisplayName()==null?"Patinador ISL":u.getDisplayName());m.put("nick",nick);
+        m.put("parkKey",cut(o.optString("parkKey",""),60));m.put("parkName",cut(o.optString("parkName",""),120));m.put("city",cut(o.optString("city",""),80));m.put("uf",cut(o.optString("uf",""),4));
+        m.put("createdAt",FieldValue.serverTimestamp());
+        FirebaseFirestore.getInstance().collection("parkNickSuggestions").add(m).addOnSuccessListener(x->sendJs("isl-park-suggest-ok","{}")).addOnFailureListener(e->sendJs("isl-park-suggest-error",errJson(e)));
+      }catch(Exception e){}}
+    @JavascriptInterface public void listSuggestions(){if(firebaseAuth.getCurrentUser()==null)return;
+      FirebaseFirestore.getInstance().collection("parkNickSuggestions").limit(200).get().addOnSuccessListener(snap->{
+        org.json.JSONArray arr=new org.json.JSONArray();
+        for(DocumentSnapshot d:snap.getDocuments()){try{org.json.JSONObject o=new org.json.JSONObject();o.put("id",d.getId());
+          for(String k:new String[]{"nick","parkKey","parkName","city","uf","name"})o.put(k,d.getString(k)==null?"":d.getString(k));arr.put(o);}catch(Exception e){}}
+        sendJs("isl-park-suggestions",arr.toString());}).addOnFailureListener(e->sendJs("isl-park-suggestions","{\"denied\":true}"));}
+    @JavascriptInterface public void approve(String json){try{org.json.JSONObject o=new org.json.JSONObject(json);final String key=o.optString("parkKey","");final String nick=cut(o.optString("nick",""),40);final String id=o.optString("id","");
+        final com.google.firebase.firestore.DocumentReference ref=FirebaseFirestore.getInstance().collection("parkNicks").document(key.replaceAll("[^A-Za-z0-9]","_"));
+        ref.get().addOnSuccessListener(cur->{java.util.List<String> nicks=new java.util.ArrayList<>();Object n=cur.exists()?cur.get("nicks"):null;
+          if(n instanceof java.util.List)for(Object x:(java.util.List)n)nicks.add(String.valueOf(x));boolean has=false;for(String x:nicks)if(x.equalsIgnoreCase(nick))has=true;if(!has)nicks.add(nick);
+          while(nicks.size()>6)nicks.remove(0);java.util.Map<String,Object> m=new java.util.HashMap<>();m.put("parkKey",key);m.put("nicks",nicks);m.put("updatedAt",FieldValue.serverTimestamp());
+          ref.set(m).addOnSuccessListener(x->FirebaseFirestore.getInstance().collection("parkNickSuggestions").document(id).delete());});
+      }catch(Exception e){}}
+    @JavascriptInterface public void reject(String id){if(id==null||id.isEmpty())return;FirebaseFirestore.getInstance().collection("parkNickSuggestions").document(id).delete();}
+  }
+  private static String cut(String v,int n){return v==null?"":(v.length()>n?v.substring(0,n):v);}
   private void deleteAccountNow(){
     final FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null){sendJs("isl-account-deleted","{\"ok\":false,\"reason\":\"auth\"}");return;}
     final String uid=u.getUid();final FirebaseFirestore db=FirebaseFirestore.getInstance();stopCommunity();
     final java.util.List<com.google.android.gms.tasks.Task<?>> jobs=new java.util.ArrayList<>();
     jobs.add(db.collection("posts").whereEqualTo("uid",uid).get().continueWithTask(t->{java.util.List<com.google.android.gms.tasks.Task<Void>> d=new java.util.ArrayList<>();if(t.isSuccessful())for(DocumentSnapshot x:t.getResult().getDocuments())d.add(x.getReference().delete());return com.google.android.gms.tasks.Tasks.whenAll(d);}));
     jobs.add(db.collection("went").whereEqualTo("uid",uid).get().continueWithTask(t->{java.util.List<com.google.android.gms.tasks.Task<Void>> d=new java.util.ArrayList<>();if(t.isSuccessful())for(DocumentSnapshot x:t.getResult().getDocuments())d.add(x.getReference().delete());return com.google.android.gms.tasks.Tasks.whenAll(d);}));
+    jobs.add(db.collection("parkNickSuggestions").whereEqualTo("uid",uid).get().continueWithTask(t->{java.util.List<com.google.android.gms.tasks.Task<Void>> d=new java.util.ArrayList<>();if(t.isSuccessful())for(DocumentSnapshot x:t.getResult().getDocuments())d.add(x.getReference().delete());return com.google.android.gms.tasks.Tasks.whenAll(d);}));
     jobs.add(db.collection("checkins").document(uid).delete());
     jobs.add(db.collection("profiles").document(uid).delete());
     jobs.add(db.collection("users").document(uid).delete());
@@ -251,7 +283,7 @@ public class MainActivity extends Activity {
       else{l=insets.getSystemWindowInsetLeft();t=insets.getSystemWindowInsetTop();r=insets.getSystemWindowInsetRight();b=insets.getSystemWindowInsetBottom();}
       v.setPadding(l,t,r,b);return insets;});
     web.addJavascriptInterface(new AccountBridge(),"ISLAccount");web.addJavascriptInterface(new CommunityBridge(),"ISLCommunity");
-    web.addJavascriptInterface(new MapsBridge(),"ISLMaps");web.addJavascriptInterface(new LinksBridge(),"ISLLinks");
+    web.addJavascriptInterface(new MapsBridge(),"ISLMaps");web.addJavascriptInterface(new ParksBridge(),"ISLParks");web.addJavascriptInterface(new LinksBridge(),"ISLLinks");
     WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);
     s.setAllowFileAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
     web.setWebViewClient(new WebViewClient());

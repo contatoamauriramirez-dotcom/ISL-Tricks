@@ -36,6 +36,27 @@ service cloud.firestore {
    allow read: if request.auth != null;
    allow write: if request.auth != null && request.auth.uid == userId;
   }
+  // Admin do app: documento admins/{uid} criado à mão no console.
+  function isAdmin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+  match /admins/{uid} {
+   allow read: if request.auth != null && request.auth.uid == uid;
+   allow write: if false;
+  }
+  // Pistas: apelidos sugeridos pela galera; só aparecem depois que o admin aprova.
+  match /parkNickSuggestions/{id} {
+   allow create: if request.auth != null
+     && request.resource.data.uid == request.auth.uid
+     && request.resource.data.keys().hasOnly(['uid','name','nick','parkKey','parkName','city','uf','createdAt'])
+     && request.resource.data.nick is string
+     && request.resource.data.nick.size() >= 2 && request.resource.data.nick.size() <= 40
+     && request.resource.data.parkKey is string && request.resource.data.parkKey.size() <= 60;
+   allow read, delete: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+   allow update: if false;
+  }
+  match /parkNicks/{id} {
+   allow read: if true;
+   allow write: if isAdmin();
+  }
   match /articles/{articleId} {
    allow read: if true;
    allow write: if false; // publish only via trusted backend/admin

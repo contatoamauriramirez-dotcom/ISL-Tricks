@@ -3,7 +3,7 @@ android {
     namespace 'com.itu.isl'
     compileSdk 36
     // versionCode sobe sozinho a cada build do GitHub (exigência da Play Store)
-    defaultConfig { applicationId 'com.itu.isl'; minSdk 24; targetSdk 36; versionCode((System.getenv('ISL_VERSION_CODE') ?: '1') as int); versionName '1.1' }
+    defaultConfig { applicationId 'com.itu.isl'; minSdk 24; targetSdk 36; versionCode((System.getenv('ISL_VERSION_CODE') ?: '1') as int); versionName '1.2' }
     // Chave fixa de teste: permite instalar novas versões por cima da anterior.
     // Não use esta chave para publicar na Play Store.
     signingConfigs {

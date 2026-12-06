@@ -14,14 +14,14 @@ import json, os, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = "ISL-BLADE-app/1.0 (https://github.com/contatoamauriramirez-dotcom/ISL-Tricks)"
-KW = re.compile(r"skate|pista|bowl|half[ -]?pipe|rampa|patin|roller|inline|streetpark|mini ?ramp|pump ?track", re.I)
+KW = re.compile(r"skate|\bbowl\b|half[ -]?pipe|\bpatins\b|patinação|rollerblad|inline skat|pista de (skate|patins|bmx)|mini ?ramp|pump ?track|skatista", re.I)
 BAD = re.compile(r"\.(svg|pdf|tif|tiff|ogg|webm|ogv|mp3|djvu|gif)$", re.I)
 os.makedirs("data", exist_ok=True)
 LOG = open("data/fotos_log.txt", "w")
 def log(*a):
     print(*a, flush=True); print(*a, file=LOG); LOG.flush()
 
-def get(url, tries=4):
+def get(url, tries=6):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -29,7 +29,7 @@ def get(url, tries=4):
                 return json.load(r)
         except Exception as e:
             if i == tries - 1: log("erro", url[:120], repr(e)[:120])
-            time.sleep(3 * (i + 1))
+            time.sleep((20 if "429" in repr(e) else 3) * (i + 1))
     return None
 
 def txt(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
@@ -50,7 +50,7 @@ def commons_info(titles):
             cats = " ".join(c.get("title", "") for c in pg.get("categories", []))
             desc = txt(md.get("ImageDescription", {}).get("value", ""))[:300]
             out.append({"u": ii["thumburl"], "a": txt(md.get("Artist", {}).get("value", ""))[:80] or "Wikimedia Commons",
-                        "l": lic[:40], "s": ii.get("descriptionurl", ""), "t": pg["title"][5:], "_txt": pg["title"] + " " + cats + " " + desc})
+                        "l": lic[:40], "s": ii.get("descriptionurl", ""), "t": pg["title"][5:], "_txt": pg["title"] + " " + cats})
     return out
 
 def commons_near(lat, lon):
@@ -103,7 +103,7 @@ def main():
     pistas = json.load(open("data/pistas_brasil.json", encoding="utf-8"))["pistas"]
     log("pistas:", len(pistas), "| mapillary:", "sim" if MAPILLARY else "não")
     res = {}
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for n, (k, r) in enumerate(ex.map(work, pistas), 1):
             if r: res[k] = r
             if n % 100 == 0: log(n, "processadas,", sum(1 for v in res.values() if v.get("f")), "com foto")
