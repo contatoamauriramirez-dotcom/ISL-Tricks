@@ -1,31 +1,18 @@
 pistas: 1629 | mapillary: não
 100 processadas, 0 com foto
 200 processadas, 3 com foto
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-18.365197%7C-44.46055&gsradius= <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-18.762214%7C-44.430283&gsradius <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Ccategories&titles=File%3ATransmoreira+ <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-18.243235%7C-43.614628&gsradius <HTTPError 429: 'Too Many Requests'>
 300 processadas, 4 com foto
 400 processadas, 4 com foto
-500 processadas, 5 com foto
-600 processadas, 5 com foto
-700 processadas, 7 com foto
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Ccategories&titles=File%3ARio+de+Janeir <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Ccategories&titles=File%3AMorro+da+Babi <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Ccategories&titles=File%3ASunrise+at+Ar <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-22.913483%7C-43.194892&gsradius <HTTPError 429: 'Too Many Requests'>
-800 processadas, 8 com foto
-900 processadas, 10 com foto
-1000 processadas, 15 com foto
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-26.353253%7C-52.84895&gsradius= <HTTPError 429: 'Too Many Requests'>
-1100 processadas, 17 com foto
-1200 processadas, 21 com foto
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-23.750127%7C-46.618168&gsradius <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-23.672379%7C-46.611299&gsradius <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-23.750345%7C-46.618226&gsradius <HTTPError 429: 'Too Many Requests'>
-erro https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=-23.718802%7C-46.698043&gsradius <HTTPError 429: 'Too Many Requests'>
-1300 processadas, 23 com foto
-1400 processadas, 27 com foto
-1500 processadas, 31 com foto
-1600 processadas, 39 com foto
-FIM: com foto 39 de 1629 | com apelido 12
+500 processadas, 4 com foto
+600 processadas, 4 com foto
+700 processadas, 4 com foto
+800 processadas, 5 com foto
+900 processadas, 6 com foto
+1000 processadas, 7 com foto
+1100 processadas, 8 com foto
+1200 processadas, 11 com foto
+1300 processadas, 12 com foto
+1400 processadas, 15 com foto
+1500 processadas, 18 com foto
+1600 processadas, 25 com foto
+FIM: com foto 25 de 1629 | com apelido 12
