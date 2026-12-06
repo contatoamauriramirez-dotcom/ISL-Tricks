@@ -8,4 +8,7 @@
 Segredos do repositório usados (Settings → Secrets and variables → Actions):
 - `UPLOAD_KEYSTORE_BASE64` — a chave de upload `ISL_BLADE_chave_upload.jks` em base64
 - `UPLOAD_KEYSTORE_PASSWORD` — a senha dessa chave
-- `PLAY_SERVICE_ACCOUNT_JSON` — o arquivo JSON da conta de serviço `github-play-publisher@isl-blade.iam.gserviceaccount.com`
+
+O acesso à Play Console não usa chave: o GitHub se identifica no Google Cloud pela Federação de identidade
+(pool `github-actions`, provedor `github-isl-tricks`, só para este repositório) e age como a conta de serviço
+`github-play-publisher@isl-blade.iam.gserviceaccount.com`, que precisa estar convidada na Play Console.

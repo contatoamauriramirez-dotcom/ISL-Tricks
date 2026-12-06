@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths: [distribution/whatsnew/whatsnew-pt-BR]
 
+permissions:
+  contents: read
+  id-token: write
+
 concurrency: publicar-play
 
 jobs:
@@ -26,9 +30,8 @@ jobs:
         env:
           KS: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           KP: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
-          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
-          [ -n "$KS" ] && [ -n "$KP" ] && [ -n "$SA" ] || { echo "Faltam os segredos UPLOAD_KEYSTORE_BASE64, UPLOAD_KEYSTORE_PASSWORD e PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          [ -n "$KS" ] && [ -n "$KP" ] || { echo "Faltam os segredos UPLOAD_KEYSTORE_BASE64 e UPLOAD_KEYSTORE_PASSWORD"; exit 1; }
       - name: Configurar Android SDK
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
@@ -51,12 +54,13 @@ jobs:
           jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env KP -keypass:env KP "$RUNNER_TEMP/ISL_BLADE.aab" isl-upload
           jarsigner -verify "$RUNNER_TEMP/ISL_BLADE.aab"
           rm -f "$RUNNER_TEMP/upload.jks"
-      - name: Enviar para a Google Play (produção)
-        uses: r0adkll/upload-google-play@v1
+      - id: auth
+        uses: google-github-actions/auth@v2
         with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.itu.isl
-          releaseFiles: ${{ runner.temp }}/ISL_BLADE.aab
-          track: production
-          status: completed
-          whatsNewDirectory: distribution/whatsnew
+          workload_identity_provider: projects/546286905575/locations/global/workloadIdentityPools/github-actions/providers/github-isl-tricks
+          service_account: github-play-publisher@isl-blade.iam.gserviceaccount.com
+      - working-directory: .
+        run: pip install -q google-auth requests
+      - name: Enviar para a Google Play (produção)
+        working-directory: .
+        run: python3 tools/play_publish.py "$RUNNER_TEMP/ISL_BLADE.aab" production

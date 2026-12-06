@@ -6,11 +6,16 @@ on:
     branches: [main]
     paths: [distribution/testar.txt]
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   testar:
     runs-on: ubuntu-24.04
     steps:
       - name: Conferir chave de upload
+        continue-on-error: true
         env:
           KS: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           KP: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
@@ -21,24 +26,12 @@ jobs:
           echo "$C" | base64 -d > k.jks; ls -l k.jks
           if keytool -list -keystore k.jks -storepass:env KP -alias isl-upload >/dev/null 2>&1; then echo "CHAVE OK"; else echo "SENHA DA CHAVE ERRADA"; fi
           rm -f k.jks
-      - name: Conferir acesso à Play Console (abre e descarta uma edição)
-        env:
-          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          [ -n "$SA" ] || { echo "FALTA PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
-          python3 -c "import os,json;s=os.environ['SA'];print('JSON tamanho',len(s),'| começa com',repr(s.lstrip()[:15]) if not s.lstrip().startswith('{') else repr(s.lstrip()[:12]));d=json.loads(s.lstrip('\ufeff'));print('JSON OK, conta:',d.get('client_email'))" || true
-          pip install -q google-auth requests
-          python3 - <<'PY'
-          import json, os, requests
-          from google.oauth2 import service_account
-          import google.auth.transport.requests as tr
-          c = service_account.Credentials.from_service_account_info(json.loads(os.environ["SA"].lstrip("\ufeff")), scopes=["https://www.googleapis.com/auth/androidpublisher"])
-          c.refresh(tr.Request())
-          h = {"Authorization": "Bearer " + c.token}
-          base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.itu.isl/edits"
-          r = requests.post(base, headers=h); print("abrir edição:", r.status_code, r.text[:300])
-          r.raise_for_status(); eid = r.json()["id"]
-          t = requests.get(f"{base}/{eid}/tracks/production", headers=h); print("produção:", t.status_code, t.text[:400])
-          requests.delete(f"{base}/{eid}", headers=h)
-          t.raise_for_status(); print("PLAY OK")
-          PY
+      - uses: actions/checkout@v5
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/546286905575/locations/global/workloadIdentityPools/github-actions/providers/github-isl-tricks
+          service_account: github-play-publisher@isl-blade.iam.gserviceaccount.com
+      - run: pip install -q google-auth requests
+      - name: Conferir acesso à Play Console (não envia nada)
+        run: python3 tools/play_publish.py "" production --dry-run
