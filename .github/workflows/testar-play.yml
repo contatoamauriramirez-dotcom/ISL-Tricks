@@ -1,0 +1,42 @@
+name: Testar acesso à Google Play (sem publicar)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [distribution/testar.txt]
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Conferir chave de upload
+        env:
+          KS: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          [ -n "$KS" ] || { echo "FALTA UPLOAD_KEYSTORE_BASE64"; exit 1; }
+          [ -n "$KP" ] || { echo "FALTA UPLOAD_KEYSTORE_PASSWORD"; exit 1; }
+          echo "$KS" | base64 -d > k.jks
+          keytool -list -keystore k.jks -storepass:env KP -alias isl-upload | grep -i fingerprint && echo "CHAVE OK"
+          rm -f k.jks
+      - name: Conferir acesso à Play Console (abre e descarta uma edição)
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$SA" ] || { echo "FALTA PLAY_SERVICE_ACCOUNT_JSON"; exit 1; }
+          pip install -q google-auth requests
+          python3 - <<'PY'
+          import json, os, requests
+          from google.oauth2 import service_account
+          import google.auth.transport.requests as tr
+          c = service_account.Credentials.from_service_account_info(json.loads(os.environ["SA"]), scopes=["https://www.googleapis.com/auth/androidpublisher"])
+          c.refresh(tr.Request())
+          h = {"Authorization": "Bearer " + c.token}
+          base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.itu.isl/edits"
+          r = requests.post(base, headers=h); print("abrir edição:", r.status_code, r.text[:300])
+          r.raise_for_status(); eid = r.json()["id"]
+          t = requests.get(f"{base}/{eid}/tracks/production", headers=h); print("produção:", t.status_code, t.text[:400])
+          requests.delete(f"{base}/{eid}", headers=h)
+          t.raise_for_status(); print("PLAY OK")
+          PY
