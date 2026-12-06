@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(font0.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#0b0a0c;font-family:A;color:#f3f1ee;position:relative}
+.ph{position:absolute;inset:0;background-size:cover;background-position:var(--pos,center);filter:saturate(.85) brightness(.82)}
+.blur .ph{filter:blur(14px) saturate(.7) brightness(.45);transform:scale(1.08)}
+.shade{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,rgba(11,10,12,0) 35%,rgba(11,10,12,.7) 100%),linear-gradient(180deg,rgba(11,10,12,.45) 0%,rgba(11,10,12,0) 22%,rgba(11,10,12,.1) 40%,rgba(11,10,12,.86) 60%,#0b0a0c 76%)}
+.phone{position:absolute;left:50%;top:80px;transform:translateX(-50%) rotate(-3deg);width:420px;height:747px;border-radius:52px;background:#050506;padding:12px;box-shadow:0 30px 80px #000c,0 0 0 2px #2a282e,0 0 60px rgba(238,24,70,.25)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:42px;display:block}
+.tag{position:absolute;top:56px;left:72px;background:#ee1846;color:#fff;font-weight:800;font-stretch:80%;font-size:34px;letter-spacing:2px;padding:10px 22px 8px;border-radius:8px;text-transform:uppercase;transform:skewX(-9deg);box-shadow:0 8px 30px rgba(238,24,70,.45)}
+.t{position:absolute;left:40px;right:40px;top:var(--top);text-align:center;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:1.02}
+.h{font-size:var(--fs);transform:skewX(-9deg);text-shadow:0 6px 30px #000a;white-space:nowrap}
+.r{color:#ee1846}
+.line{width:480px;height:5px;margin:34px auto 30px;border-radius:5px;background:linear-gradient(90deg,transparent,#ee1846 30%,#ff5c80 50%,#ee1846 70%,transparent);box-shadow:0 0 22px 4px rgba(238,24,70,.55)}
+.lg{display:block;width:200px;margin:0 auto}
+.news{background:#0b0a0c}
+.news .ph{background:repeating-linear-gradient(-58deg,transparent 0 120px,rgba(238,24,70,.9) 120px 175px,transparent 175px 215px,rgba(238,24,70,.35) 215px 235px,transparent 235px 420px),radial-gradient(90% 60% at 70% 20%,#2a0d15 0%,#0b0a0c 70%);filter:none;background-size:auto}
+.news .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,12,.15) 0%,rgba(11,10,12,.35) 45%,#0b0a0c 66%)}
+.news .shade{display:none}
+.poster{position:absolute;left:72px;right:72px;top:250px;font-weight:900;font-stretch:62%;text-transform:uppercase;transform:skewX(-9deg)}
+.poster .k{font-size:44px;font-weight:700;font-stretch:85%;letter-spacing:3px;color:#ff5c80;margin-bottom:10px}
+.poster .w{font-size:250px;line-height:.86;color:#fff;text-shadow:0 10px 40px #000c;white-space:nowrap}
+</style></head><body class="__MODE__">
+<div class="ph" style="background-image:url(__IMG__);--pos:__POS__"></div>
+<div class="shade"></div>
+__PHONE____POSTER__
+<div class="tag">__TAG__</div>
+<div class="t" style="--fs:__FS__;--top:__TOP__"><div class="h">__L1__</div><div class="h r">__L2__</div><div class="line"></div><img class="lg" src="logo_t.png"></div>
+<script>document.querySelectorAll('.h,.poster .w').forEach(h=>{let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&f>40){f-=2;h.style.fontSize=f+'px'}})</script>
+</body></html>
