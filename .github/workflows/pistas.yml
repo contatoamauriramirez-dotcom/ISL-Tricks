@@ -1,25 +1,41 @@
-name: Atualizar pistas do Brasil (OpenStreetMap)
+name: Atualizar pistas do Brasil (OpenStreetMap + fotos livres)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/baixar_pistas.py, tools/fotos_pistas.py, .github/workflows/pistas.yml]
 
 permissions:
   contents: write
 
+concurrency: pistas
+
 jobs:
   pistas:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - name: Baixar pistas do OpenStreetMap
         run: |
           pip install reverse_geocoder
           python3 tools/baixar_pistas.py
+      - name: Buscar fotos com licença livre (Wikimedia, Wikidata, Mapillary)
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+        run: python3 tools/fotos_pistas.py
+      - name: Conferir login do Firebase (domínios autorizados)
+        if: always()
+        run: |
+          curl -s "https://identitytoolkit.googleapis.com/v1/projects?key=AIzaSyBkYtraY-WLs2k8k2Jw2e7mDWAijKKuX9s" > data/firebase_auth_check.json || true
+          head -c 2000 data/firebase_auth_check.json
       - name: Salvar no repositório
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "Atualiza pistas do Brasil (OpenStreetMap)" || echo "sem mudanças"
+          git commit -m "Atualiza pistas do Brasil e fotos livres" || echo "sem mudanças"
+          git pull --rebase -q || true
           git push

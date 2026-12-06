@@ -54,6 +54,13 @@ def main():
         elif "commons.wikimedia.org" in img and "File:" in img: p["wc"] = img.split("File:")[-1]
         elif "upload.wikimedia.org" in img: p["wu"] = img
         if t.get("mapillary"): p["mp"] = t["mapillary"]
+        if t.get("wikidata"): p["wd"] = t["wikidata"]
+        alt = []
+        for k in ("loc_name", "alt_name", "short_name", "nickname", "official_name", "old_name"):
+            for v in (t.get(k) or "").split(";"):
+                v = v.strip()
+                if v and v.lower() != p["n"].lower() and v not in alt: alt.append(v)
+        if alt: p["alt"] = alt[:4]
         pistas.append(p)
     import reverse_geocoder as rg, unicodedata
     res = rg.search([(p["lat"], p["lon"]) for p in pistas], mode=1) if pistas else []
