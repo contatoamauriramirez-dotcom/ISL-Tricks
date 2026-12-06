@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Baixar pistas do OpenStreetMap
+        continue-on-error: true
         run: |
           pip install reverse_geocoder
           python3 tools/baixar_pistas.py

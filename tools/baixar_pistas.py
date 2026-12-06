@@ -1,6 +1,9 @@
 """Baixa do OpenStreetMap (Overpass API) as pistas de skate do Brasil, com cidade e estado.
 Dados © colaboradores do OpenStreetMap, licença ODbL (openstreetmap.org/copyright)."""
-import json, time, urllib.request, urllib.parse, sys
+import json, time, urllib.request, urllib.parse, sys, socket
+# força IPv4 (o runner do GitHub às vezes não alcança o Overpass por IPv6)
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)
 
 QUERY = r"""
 [out:json][timeout:600];
@@ -10,7 +13,8 @@ out center tags;
 """
 ENDPOINTS = ["https://overpass-api.de/api/interpreter",
              "https://overpass.kumi.systems/api/interpreter",
-             "https://overpass.private.coffee/api/interpreter"]
+             "https://overpass.private.coffee/api/interpreter",
+             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 
 import os; os.makedirs("data", exist_ok=True)
 LOG=open("data/pistas_log.txt","w")
