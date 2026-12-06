@@ -224,6 +224,7 @@ public class MainActivity extends Activity {
     jobs.add(db.collection("checkins").document(uid).delete());
     jobs.add(db.collection("profiles").document(uid).delete());
     jobs.add(db.collection("users").document(uid).delete());
+    jobs.add(db.collection("userdata").document(uid).delete());
     com.google.android.gms.tasks.Tasks.whenAllComplete(jobs).addOnCompleteListener(all->{
       // Reautentica com o Google (o Firebase exige login recente) e apaga o usuário.
       googleClient.silentSignIn().addOnCompleteListener(sg->{
@@ -245,6 +246,21 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void deleteAccount(){runOnUiThread(()->deleteAccountNow());}
     @JavascriptInterface public void signOut(){runOnUiThread(()->stopCommunity());firebaseAuth.signOut();googleClient.signOut();sendAuthState();}
     @JavascriptInterface public void getAccount(){sendAuthState();}
+    // Progresso e tudo que a pessoa preenche no app: userdata/{uid} no Firestore.
+    @JavascriptInterface public void loadData(){FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null)return;
+      FirebaseFirestore.getInstance().collection("userdata").document(u.getUid()).get().addOnSuccessListener(d->{
+        try{org.json.JSONObject o=new org.json.JSONObject();o.put("exists",d.exists());org.json.JSONObject data=new org.json.JSONObject();long at=0;
+          if(d.exists()){Object m=d.get("data");if(m instanceof java.util.Map)for(Object k:((java.util.Map)m).keySet()){Object v=((java.util.Map)m).get(k);if(v instanceof String)data.put(String.valueOf(k),v);}
+            Object t=d.get("updatedAt");if(t instanceof Number)at=((Number)t).longValue();}
+          o.put("data",data);o.put("updatedAt",at);sendJs("isl-userdata",o.toString());}catch(Exception e){sendJs("isl-userdata","{\"error\":true}");}
+      }).addOnFailureListener(e->sendJs("isl-userdata","{\"error\":true}"));}
+    @JavascriptInterface public void saveData(String json){FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null)return;
+      try{org.json.JSONObject o=new org.json.JSONObject(json);java.util.Map<String,Object> data=new java.util.HashMap<>();java.util.Iterator<String> it=o.keys();int n=0;
+        while(it.hasNext()&&n<40){String k=it.next();Object v=o.opt(k);if(v instanceof String){data.put(k,v);n++;}}
+        java.util.Map<String,Object> m=new java.util.HashMap<>();m.put("data",data);m.put("updatedAt",System.currentTimeMillis());
+        FirebaseFirestore.getInstance().collection("userdata").document(u.getUid()).set(m)
+          .addOnSuccessListener(x->sendJs("isl-userdata-saved","{\"ok\":true}")).addOnFailureListener(e->sendJs("isl-userdata-saved","{\"ok\":false}"));
+      }catch(Exception e){sendJs("isl-userdata-saved","{\"ok\":false}");}}
     // Publica o perfil público (manobras aprendidas, recordes, apelido, cidade e bio) em profiles/{uid}.
     @JavascriptInterface public void publishProfile(String json){
       FirebaseUser u=firebaseAuth.getCurrentUser();if(u==null)return;
