@@ -8,12 +8,15 @@ rows = [[p.get('n', ''), p['lat'], p['lon'], p.get('a', ''), p.get('c', ''), p.g
 keys = {f"park:{r[1]},{r[2]}" for r in rows}
 extra, info = {}, {"gerado": d.get("gerado", ""), "fonte": d.get("fonte", "")}
 fp = os.path.join(ROOT, 'data', 'pistas_fotos.json')
+bl = os.path.join(ROOT, 'data', 'fotos_bloqueadas.txt')
+BLOCK = [l.strip() for l in open(bl, encoding='utf-8') if l.strip() and not l.startswith('#')] if os.path.exists(bl) else []
 if os.path.exists(fp):
     f = json.load(open(fp, encoding='utf-8'))
     for k, v in f.get('pistas', {}).items():
         if k not in keys: continue
         e = {}
-        if v.get('f'): e['f'] = [{x: y for x, y in ph.items() if x in ('u', 'a', 'l', 's')} for ph in v['f'][:3]]
+        fs = [ph for ph in v.get('f', []) if not any(str(ph.get('t', '')).startswith(b) for b in BLOCK)]
+        if fs: e['f'] = [{x: y for x, y in ph.items() if x in ('u', 'a', 'l', 's')} for ph in fs[:3]]
         if v.get('apelidos'): e['apelidos'] = v['apelidos'][:4]
         if e: extra[k] = e
     info['fotos'] = f.get('gerado', '')
