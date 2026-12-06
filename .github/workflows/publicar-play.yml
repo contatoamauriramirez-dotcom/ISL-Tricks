@@ -35,10 +35,10 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Gerar o AAB
-        env:
-          # sempre maior que as versões já publicadas (a 1.2 foi a 53)
-          ISL_VERSION_CODE: ${{ 200 + github.run_number }}
         run: |
+          # versionCode sempre maior que as versões já publicadas (a 1.2 foi a 53)
+          export ISL_VERSION_CODE=$((200 + GITHUB_RUN_NUMBER))
+          echo "versionCode $ISL_VERSION_CODE"
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease
       - name: Assinar com a chave de upload
@@ -46,7 +46,7 @@ jobs:
           KS: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           KP: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
         run: |
-          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "$KS" | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/upload.jks"
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/ISL_BLADE.aab"
           jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env KP -keypass:env KP "$RUNNER_TEMP/ISL_BLADE.aab" isl-upload
           jarsigner -verify "$RUNNER_TEMP/ISL_BLADE.aab"

@@ -17,7 +17,7 @@ jobs:
         run: |
           [ -n "$KS" ] || { echo "FALTA UPLOAD_KEYSTORE_BASE64"; exit 1; }
           [ -n "$KP" ] || { echo "FALTA UPLOAD_KEYSTORE_PASSWORD"; exit 1; }
-          echo "$KS" | base64 -d > k.jks
+          echo "$KS" | tr -cd 'A-Za-z0-9+/=' | base64 -d > k.jks; ls -l k.jks
           keytool -list -keystore k.jks -storepass:env KP -alias isl-upload | grep -i fingerprint && echo "CHAVE OK"
           rm -f k.jks
       - name: Conferir acesso à Play Console (abre e descarta uma edição)
