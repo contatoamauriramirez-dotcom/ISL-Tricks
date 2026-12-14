@@ -48,5 +48,34 @@
    "29 nov 2026",
    "Challenger"
   ]
+ },
+ {
+  "id": 910003,
+  "category": "Competições",
+  "created": "2026-12-14T18:30:00",
+  "title": "Joaninha, de Rio Preto, é tricampeã paulista de roller freestyle",
+  "summary": "Joana Caroline Tavares Melo, a Joaninha, fechou 2026 em primeiro no Circuito Paulista de Roller Freestyle e conquistou o terceiro título estadual seguido.",
+  "body": "Joana Caroline Tavares Melo, a Joaninha, de São José do Rio Preto (SP), terminou 2026 como tricampeã paulista de roller freestyle (aggressive inline), depois dos títulos de 2024 e 2025. A terceira e última etapa do circuito, marcada para 6 de dezembro em Guarulhos, foi cancelada por causa da chuva, e a classificação foi fechada com a soma das duas etapas disputadas.\n\nJoaninha venceu a primeira etapa, em março, e foi vice na segunda, em agosto, em Guarulhos. Ela terminou a temporada na liderança, com 56 pontos.\n\nEm 2026, a patinadora também foi campeã mundial no Park júnior feminino no World Skate Games, em Assunção (Paraguai), com bronze no Street, vice na etapa da Copa do Mundo em Roma e terceira no Winterclash, na Holanda. Segundo a imprensa de Rio Preto, ela lidera o ranking mundial júnior de Park da World Skate no ciclo 2025–2026, com 120 mil pontos.",
+  "sources": [
+   [
+    "Portal Informa Noroeste",
+    "https://informanoroeste.com.br/rio-pretense-joana-melo-fecha-2026-no-topo-do-ranking-mundial-de-patins/"
+   ],
+   [
+    "Gazeta de Rio Preto",
+    "https://www.gazetaderiopreto.com.br/chuva-cancela-etapa-final-e-patinadora-de-rio-preto-deve-ser-campea-paulista/"
+   ],
+   [
+    "Prefeitura de São José do Rio Preto",
+    "https://www.riopreto.sp.gov.br/noticias/representando-rio-preto-joaninha-e-campea-mundial-de-patins-park"
+   ]
+  ],
+  "cover": [
+   "TRI",
+   "PAULISTA",
+   "Rio Preto · SP",
+   "dez 2026",
+   "Circuito Paulista"
+  ]
  }
 ]
