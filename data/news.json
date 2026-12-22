@@ -140,5 +140,26 @@
    "Dez 2026",
    "Lançamento"
   ]
+ },
+ {
+  "id": 910007,
+  "category": "Notícias",
+  "created": "2026-12-22T18:30:00",
+  "title": "Brasileira Nicoly Machado lança o vídeo \"Bionic Foot\" pela USD",
+  "summary": "A USD Skates lançou \"Bionic Foot\", perfil em vídeo da brasileira Nicoly Machado, com imagens de Barcelona e do Brasil.",
+  "body": "A USD Skates lançou \"Bionic Foot\", um perfil em vídeo da patinadora profissional brasileira Nicoly Machado. O lançamento foi divulgado pela Be-Mag em 21 de dezembro de 2026.\n\nO vídeo junta imagens gravadas em Barcelona e no Brasil, com filmagem de Felipe Zambardino. Segundo Nicoly, o projeto levou cerca de um ano para ficar pronto.\n\nNos últimos dias de uma viagem à Europa, ela fraturou a fíbula e voltou ao Brasil para cirurgia e reabilitação. Cerca de três meses depois, voltou a andar de patins e conheceu o Sway, modelo da USD pelo qual diz ter se apaixonado.",
+  "sources": [
+   [
+    "Be-Mag",
+    "https://be-mag.com/article/bladies/nicoly-machado-bionic-foot/"
+   ]
+  ],
+  "cover": [
+   "BIONIC",
+   "FOOT",
+   "Barcelona · Brasil",
+   "Dez 2026",
+   "Vídeo"
+  ]
  }
 ]
