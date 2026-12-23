@@ -161,5 +161,26 @@
    "Dez 2026",
    "Vídeo"
   ]
+ },
+ {
+  "id": 910008,
+  "category": "Notícias",
+  "created": "2026-12-23T18:30:00",
+  "title": "Geoff Phillip ganha o perfil \"Almost Was\" pela TNEC",
+  "summary": "The New Everything Company lançou um novo perfil em vídeo do seu atleta Geoff Phillip, filmado e editado por Ian Walker.",
+  "body": "A The New Everything Company (TNEC) lançou um novo perfil em vídeo do seu atleta Geoff Phillip, com o título \"Almost Was\". A notícia saiu na Be-Mag em 22 de dezembro de 2026.\n\nO vídeo foi filmado e editado por Ian Walker. Segundo a Be-Mag, a parte traz grinds pesados por baixo do corrimão, wallrides e trocas de manobra muito rápidas, e mostra Geoff evoluindo a cada nova sessão que lança.\n\nO perfil está disponível no YouTube, com link na matéria da Be-Mag.",
+  "sources": [
+   [
+    "Be-Mag",
+    "https://be-mag.com/news/wheel-bytes/geoff-phillip-almost-was/"
+   ]
+  ],
+  "cover": [
+   "GEOFF",
+   "PHILLIP",
+   "TNEC",
+   "22 dez 2026",
+   "Vídeo"
+  ]
  }
 ]
