@@ -182,5 +182,30 @@
    "22 dez 2026",
    "Vídeo"
   ]
+ },
+ {
+  "id": 910009,
+  "category": "Notícias",
+  "created": "2026-12-24T18:30:00",
+  "title": "Michael Witzemann lança o perfil \"1996\" pela USD Skates",
+  "summary": "A USD Skates divulgou \"1996\", novo vídeo de perfil do seu atleta pro Michael Witzemann.",
+  "body": "A USD Skates lançou \"1996\", um novo vídeo de perfil do seu atleta pro Michael Witzemann. A notícia saiu na Be-Mag em 23 de dezembro de 2026 e na Blading Camp em 24 de dezembro.\n\nSegundo a Be-Mag, a parte traz muito estilo e precisão e é embalada por uma faixa clássica de Freddie Gibbs & Alchemist. As filmagens são de Klaus Rosenauer, Marius Gaile, Fabian Gaile, Stephan Mohr e Pablo Porta.\n\nA Blading Camp descreveu o vídeo como um perfil focado em estilo, com fluidez do começo ao fim. O vídeo está disponível no YouTube, com link na matéria da Be-Mag.",
+  "sources": [
+   [
+    "Be-Mag",
+    "https://be-mag.com/news/wheel-bytes/michael-witzemann-1996/"
+   ],
+   [
+    "Blading Camp",
+    "https://bladingcamp.com/michael-witzemann-usd-1996-profile/"
+   ]
+  ],
+  "cover": [
+   "MICHAEL",
+   "WITZEMANN",
+   "USD Skates",
+   "23 dez 2026",
+   "Vídeo"
+  ]
  }
 ]
