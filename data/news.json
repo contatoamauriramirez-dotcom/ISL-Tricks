@@ -207,5 +207,30 @@
    "23 dez 2026",
    "Vídeo"
   ]
+ },
+ {
+  "id": 910010,
+  "category": "Eventos",
+  "created": "2026-12-25T18:30:00",
+  "title": "Winterclash 2027 abre as inscrições para os atletas",
+  "summary": "A organização do Winterclash abriu as inscrições de riders para a edição de 2027, em Eindhoven, na Holanda.",
+  "body": "O Winterclash, um dos maiores eventos de aggressive inline do mundo, abriu as inscrições de riders para a edição de 2027. O anúncio foi publicado no site oficial do evento em 25 de dezembro de 2026.\n\nA organização pede que os atletas leiam as regras da competição antes de se inscrever. O cadastro é feito pela página de inscrição no site oficial.\n\nO Winterclash 2027 acontece de 25 a 27 de fevereiro de 2027 no Area 51 Skatepark, em Eindhoven, na Holanda. Os ingressos já estão à venda pela loja oficial do evento.",
+  "sources": [
+   [
+    "Winterclash (site oficial)",
+    "https://www.winterclash.com/uncategorized/riders-registration/"
+   ],
+   [
+    "Winterclash – Tickets & Date 2027",
+    "https://www.winterclash.com/uncategorized/tickets-date-2027/"
+   ]
+  ],
+  "cover": [
+   "WINTER",
+   "CLASH 2027",
+   "Eindhoven · Holanda",
+   "25–27 fev 2027",
+   "Inscrições"
+  ]
  }
 ]
