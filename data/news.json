@@ -253,5 +253,26 @@
    "Dez 2026",
    "Vídeo"
   ]
+ },
+ {
+  "id": 910012,
+  "category": "Notícias",
+  "created": "2026-12-31T18:30:00",
+  "title": "Standard Skate Co. lança novo perfil em vídeo de Brian Weis",
+  "summary": "A Standard Skate Company divulgou um vídeo perfil de Brian Weis, patinador de Detroit, editado por Pablo Porta.",
+  "body": "A Standard Skate Company lançou um novo vídeo perfil de Brian Weis, patinador de Detroit (EUA) muito respeitado na cena do aggressive inline. O vídeo foi destaque na Be-Mag em 31 de dezembro de 2026.\n\nA edição é de Pablo Porta, com filmagens de Luke Naylor, Yandriel Silverio e Jona Seufferheld. Segundo a Be-Mag, o perfil chama atenção pela escolha dos picos, pela execução e pela confiança de Brian nas manobras.\n\nBrian Weis tem patins pro pela Standard, o modelo Standard Omni V3.",
+  "sources": [
+   [
+    "Be-Mag",
+    "https://be-mag.com/news/wheel-bytes/brian-weis-standard-skate-co/"
+   ]
+  ],
+  "cover": [
+   "BRIAN",
+   "WEIS",
+   "Standard Skate Co.",
+   "Dez 2026",
+   "Vídeo"
+  ]
  }
 ]
